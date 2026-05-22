@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Usuários Cadastrados</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container{
+            width: 100%;
+            max-width: 700px;
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .titulo{
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .titulo h1{
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+
+        .titulo p{
+            color: #666;
+        }
+
+        .btn{
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: #1e3c72;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover{
+            background: #16305c;
+            transform: scale(1.02);
+        }
+
+        #mensagem{
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+            color: crimson;
+        }
+
+        #lista{
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .card-usuario{
+            background: #f4f7fb;
+            border-left: 6px solid #1e3c72;
+            padding: 18px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .card-usuario:hover{
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .nome{
+            font-size: 20px;
+            color: #1e3c72;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .info{
+            color: #444;
+            margin-bottom: 5px;
+        }
+
+        .badge{
+            display: inline-block;
+            margin-top: 10px;
+            background: #1e3c72;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="titulo">
+            <h1>Usuários Cadastrados</h1>
+            <p>Visualize todos os usuários registrados no banco de dados</p>
+        </div>
+
+        <button class="btn" onclick="buscarUsuarios()">
+            Buscar Usuários
+        </button>
+
+        <div id="mensagem"></div>
+
+        <div id="lista"></div>
+
+    </div>
+
+    <script>
+
+        async function buscarUsuarios(){
+
+            const lista = document.getElementById('lista');
+            const mensagem = document.getElementById('mensagem');
+
+            lista.innerHTML = '';
+            mensagem.innerHTML = '';
+
+            try{
+
+                const resposta = await fetch('http://localhost:3000/usuarios');
+
+                const usuarios = await resposta.json();
+
+                if(usuarios.length === 0){
+
+                    mensagem.innerHTML = 
+                    'Não existe usuários registrados';
+
+                    return;
+                }
+
+                usuarios.forEach(usuario => {
+
+                    lista.innerHTML += `
+                    
+                        <div class="card-usuario">
+
+                            <div class="nome">
+                                ${usuario.nome}
+                            </div>
+
+                            <div class="info">
+                                <strong>ID:</strong> ${usuario.id}
+                            </div>
+
+                            <div class="info">
+                                <strong>Email:</strong> ${usuario.email}
+                            </div>
+
+                            <span class="badge">
+                                Usuário ativo
+                            </span>
+
+                        </div>
+
+                    `;
+
+                });
+
+            }catch(erro){
+
+                console.log(erro);
+
+                mensagem.innerHTML = 
+                'Erro ao buscar usuários';
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
