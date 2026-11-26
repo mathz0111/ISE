@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Cache-Control" content="no-store">
+    <title>Nova senha — Plataforma ISE</title>
+    <link rel="stylesheet" href="/css/login.css">
+    <link rel="stylesheet" href="/css/acessibilidade.css">
+    <link rel="stylesheet" href="/css/recuperacaoSenha.css">
+</head>
+<body>
+    <main class="login-container">
+        <header class="login-header">
+            <img src="/img/logo_ISE.png" data-logo-light="/img/logo_ISE.png" data-logo-dark="/img/logo_ISE_2.png" alt="Logo ISE" class="logo">
+            <h1>Crie uma nova senha</h1>
+            <p>Escolha uma senha com pelo menos 6 caracteres.</p>
+        </header>
+        <form id="reset-password-form" class="login-form" novalidate>
+            <div class="form-group">
+                <label for="new-password">Nova senha</label>
+                <div class="input-container input-container-no-icon">
+                    <input id="new-password" type="password" autocomplete="new-password" minlength="6" maxlength="128" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="confirm-password">Confirme a nova senha</label>
+                <div class="input-container input-container-no-icon">
+                    <input id="confirm-password" type="password" autocomplete="new-password" minlength="6" maxlength="128" required>
+                </div>
+            </div>
+            <p id="reset-password-status" class="reset-status" role="status" aria-live="polite"></p>
+            <button id="reset-password-button" class="login-button" type="submit">
+                Salvar nova senha →
+            </button>
+        </form>
+        <footer class="login-footer">
+            <a href="/login.html">Voltar para o login</a>
+        </footer>
+    </main>
+    <script src="/js/recuperacaoSenha.js"></script>
+    <script src="/js/acessibilidade.js"></script>
+</body>
+</html>

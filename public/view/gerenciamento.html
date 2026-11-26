@@ -1,0 +1,250 @@
+<!-- Esta página define a estrutura semântica da tela. -->
+<!-- Os scripts e estilos conectados completam seu comportamento. -->
+
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gerenciamento da sala | ISE</title>
+    <link rel="stylesheet" href="/css/app.css">
+    <link rel="stylesheet" href="/css/gerenciamento.css">
+    <link rel="stylesheet" href="/css/acessibilidade.css">
+</head>
+
+<body>
+    <header class="app-bar"><a class="brand" href="/painel.html"><img class="logo-ise" src="/img/logo_ISE.png"
+                alt="Logo ISE" data-logo-light="/img/logo_ISE.png" data-logo-dark="/img/logo_ISE_2.png"></a>
+        <div class="app-bar-actions"><span class="user-chip"><span>Conectado como</span><strong
+                    data-user-name>Usuário</strong></span><button class="btn btn-ghost"
+                data-action="logout">Sair</button></div>
+    </header>
+    <main class="page app-layout">
+        <aside class="sidebar" aria-label="Navegação principal">
+            <div class="sidebar-title">Menu da sala</div><button class="side-link" data-nav="painel"
+                data-current="painel"><span class="side-icon">⌂</span><span>Visão geral</span></button><button
+                class="side-link" data-nav="comunicados" data-current="comunicados"><span
+                    class="side-icon">▤</span><span>Comunicados</span></button><button class="side-link"
+                data-nav="enquetes" data-current="enquetes"><span
+                    class="side-icon">?</span><span>Enquetes</span></button><button class="side-link"
+                data-nav="feedbacks" data-current="feedbacks"><span
+                    class="side-icon">✎</span><span>Feedbacks</span></button><button class="side-link"
+                data-nav="ranking" data-current="ranking"><span
+                    class="side-icon">★</span><span>Ranking</span></button><button class="side-link"
+                data-nav="cronograma" data-current="cronograma"><span
+                    class="side-icon">▦</span><span>Cronograma</span></button><button
+                class="side-link representative-only" data-nav="gerenciamento" data-current="gerenciamento"
+                data-representative><span class="side-icon">⚙</span><span>Gerenciamento</span></button>
+        </aside>
+        <div class="page-content">
+            <section class="page-heading management-heading">
+                <div>
+                    <div class="eyebrow">Área do representante</div>
+                    <h1>Gerenciamento da sala</h1>
+                    <p class="lead">Edite todas as funções administrativas da sala sem trocar de tela. As alterações são
+                        salvas diretamente no sistema.</p>
+                </div><button class="btn btn-secondary" id="refresh-all" type="button">↻ Atualizar tudo</button>
+            </section>
+            <nav class="management-tabs" aria-label="Seções de gerenciamento"><button class="management-tab active"
+                    data-tab="subjects">Matérias</button><button class="management-tab"
+                    data-tab="notices">Comunicados</button><button class="management-tab"
+                    data-tab="polls">Enquetes</button><button class="management-tab"
+                    data-tab="schedule">Cronograma</button><button class="management-tab"
+                    data-tab="feedbacks">Feedbacks</button></nav>
+            <section class="management-panel active" data-panel="subjects">
+                <div class="card card-pad">
+                    <div class="management-section-heading">
+                        <div class="section-symbol">▤</div>
+                        <div>
+                            <h2 id="subject-form-title">Adicionar matéria</h2>
+                            <p>Cadastre a matéria e, se quiser, já escolha o dia e a aula em que ela entrará no
+                                cronograma.</p>
+                        </div>
+                    </div>
+                    <form id="subject-form" class="form-grid"><input type="hidden" name="id">
+                        <div class="field"><label for="subject-name">Matéria</label><input id="subject-name" name="nome"
+                                maxlength="50" required placeholder="Ex.: Matemática"></div>
+                        <div class="field"><label for="subject-teacher">Professor</label><input id="subject-teacher"
+                                name="professor" maxlength="100" required placeholder="Nome do professor"></div>
+                        <div class="field"><label for="subject-day">Inserir no dia</label><select id="subject-day"
+                                name="id_dia">
+                                <option value="">Não inserir agora</option>
+                                <option value="1">Segunda-feira</option>
+                                <option value="2">Terça-feira</option>
+                                <option value="3">Quarta-feira</option>
+                                <option value="4">Quinta-feira</option>
+                                <option value="5">Sexta-feira</option>
+                            </select></div>
+                        <div class="field"><label for="subject-order">Número da aula</label><select id="subject-order"
+                                name="ordem">
+                                <option value="">Escolha o dia primeiro</option>
+                                <option value="1">1ª aula</option>
+                                <option value="2">2ª aula</option>
+                                <option value="3">3ª aula</option>
+                                <option value="4">4ª aula</option>
+                                <option value="5">5ª aula</option>
+                                <option value="6">6ª aula</option>
+                            </select></div>
+                        <div class="field"><label for="subject-target">Turma do horário</label><select id="subject-target" name="turma_alvo">
+                                <option value="AMBAS">Ambas as turmas</option><option value="A">Turma A</option><option value="B">Turma B</option>
+                            </select></div>
+                        <div class="field full schedule-inline-help"><span>Se o horário já estiver ocupado, a matéria
+                                existente será substituída pela nova.</span></div>
+                        <div class="form-actions full"><button class="btn btn-primary" type="submit">Salvar matéria e
+                                cronograma</button><button class="btn btn-secondary hidden" id="cancel-subject"
+                                type="button">Cancelar edição</button></div>
+                    </form>
+                </div>
+                <div class="card card-pad management-list-card">
+                    <div class="section-title">
+                        <h2>Matérias cadastradas</h2><span class="count-pill" id="subject-count">0</span>
+                    </div>
+                    <div id="subjects-list" class="management-list">
+                        <div class="empty">Carregando matérias...</div>
+                    </div>
+                </div>
+            </section>
+            <section class="management-panel" data-panel="notices">
+                <div class="card card-pad">
+                    <div class="management-section-heading">
+                        <div class="section-symbol">▣</div>
+                        <div>
+                            <h2 id="notice-form-title">Adicionar comunicado</h2>
+                            <p>Publique avisos e altere qualquer informação enquanto estiverem ativos.</p>
+                        </div>
+                    </div>
+                    <form id="notice-form" class="form-grid"><input type="hidden" name="id">
+                        <div class="field"><label for="notice-title">Título</label><input id="notice-title"
+                                name="titulo" maxlength="150" required></div>
+                        <div class="field"><label for="notice-subject">Assunto</label><input id="notice-subject"
+                                name="assunto" maxlength="100" required></div>
+                        <div class="field full"><label for="notice-description">Descrição</label><textarea
+                                id="notice-description" name="descricao" maxlength="2000" required></textarea></div>
+                        <div class="field"><label for="notice-deadline">Prazo para visualização</label><input
+                                id="notice-deadline" name="data_limite_visualizacao" type="datetime-local" required>
+                        </div>
+                        <div class="field"><label for="notice-event-date">Data do comunicado</label><input
+                                id="notice-event-date" name="data_evento" type="date"><small class="muted">Opcional: destaca o evento no calendário.</small>
+                        </div>
+                        <div class="field"><label for="notice-target">Enviar para</label><select id="notice-target" name="turma_alvo">
+                                <option value="AMBAS">Ambas as turmas</option><option value="A">Turma A</option><option value="B">Turma B</option>
+                            </select></div>
+                        <div class="form-actions full"><button class="btn btn-primary" type="submit">Salvar
+                                comunicado</button><button class="btn btn-secondary hidden" id="cancel-notice"
+                                type="button">Cancelar edição</button></div>
+                    </form>
+                </div>
+                <div class="card card-pad management-list-card">
+                    <div class="section-title">
+                        <h2>Comunicados ativos</h2><span class="count-pill" id="notice-count">0</span>
+                    </div>
+                    <div id="notices-list" class="management-list">
+                        <div class="empty">Carregando comunicados...</div>
+                    </div>
+                </div>
+            </section>
+            <section class="management-panel" data-panel="polls">
+                <div class="card card-pad">
+                    <div class="management-section-heading">
+                        <div class="section-symbol">?</div>
+                        <div>
+                            <h2 id="poll-form-title">Adicionar enquete</h2>
+                            <p>Crie enquetes ou edite as abertas. Cadastre cada voto possível em uma linha.</p>
+                        </div>
+                    </div>
+                    <form id="poll-form" class="form-grid"><input type="hidden" name="id">
+                        <div class="field full"><label for="poll-question">Pergunta</label><input id="poll-question"
+                                name="pergunta" maxlength="500" required></div>
+                        <div class="field"><label for="poll-end">Encerramento</label><input id="poll-end"
+                                name="data_fim" type="datetime-local" required></div>
+                        <div class="field check-field"><label class="checkbox-label"><input id="poll-multiple" name="permite_multiplas"
+                                    type="checkbox"><span><strong>Permitir mais de uma opção</strong><small>O aluno poderá marcar várias respostas.</small></span></label></div>
+                        <div class="field full"><label for="poll-options">Votos possíveis (um por linha, no mínimo
+                                dois)</label><textarea id="poll-options" name="opcoes" required
+                                placeholder="Digite uma opção por linha. Ex.:\nSim\nNão"></textarea></div>
+                        <div class="form-actions full"><button class="btn btn-primary" type="submit">Salvar
+                                enquete</button><button class="btn btn-secondary hidden" id="cancel-poll"
+                                type="button">Cancelar edição</button></div>
+                    </form>
+                </div>
+                <div class="card card-pad management-list-card">
+                    <div class="section-title">
+                        <h2>Enquetes da sala</h2><span class="count-pill" id="poll-count">0</span>
+                    </div>
+                    <div id="polls-list" class="management-list">
+                        <div class="empty">Carregando enquetes...</div>
+                    </div>
+                </div>
+            </section>
+            <section class="management-panel" data-panel="schedule">
+                <div class="card card-pad">
+                    <div class="management-section-heading">
+                        <div class="section-symbol">＋</div>
+                        <div>
+                            <h2 id="schedule-form-title">Adicionar horário</h2>
+                            <p>Monte e atualize os horários da sua sala.</p>
+                        </div>
+                    </div>
+                    <form id="schedule-form" class="form-grid"><input type="hidden" name="id">
+                        <div class="field"><label for="subjects">Matéria</label><select name="id_materia" id="subjects"
+                                required>
+                                <option value="">Carregando matérias...</option>
+                            </select></div>
+                        <div class="field"><label for="schedule-day">Dia da semana</label><select name="id_dia"
+                                id="schedule-day" required>
+                                <option value="1">Segunda-feira</option>
+                                <option value="2">Terça-feira</option>
+                                <option value="3">Quarta-feira</option>
+                                <option value="4">Quinta-feira</option>
+                                <option value="5">Sexta-feira</option>
+                            </select></div>
+                        <div class="field"><label for="schedule-order">Aula</label><select name="ordem"
+                                id="schedule-order" required>
+                                <option value="1">1ª aula</option>
+                                <option value="2">2ª aula</option>
+                                <option value="3">3ª aula</option>
+                                <option value="4">4ª aula</option>
+                                <option value="5">5ª aula</option>
+                                <option value="6">6ª aula</option>
+                            </select></div>
+                        <div class="field"><label for="schedule-target">Turma do horário</label><select name="turma_alvo" id="schedule-target">
+                                <option value="AMBAS">Ambas as turmas</option><option value="A">Turma A</option><option value="B">Turma B</option>
+                            </select></div>
+                        <div class="form-actions full"><button class="btn btn-primary" type="submit">Salvar
+                                horário</button><button class="btn btn-secondary hidden" id="cancel-schedule"
+                                type="button">Cancelar edição</button></div>
+                    </form>
+                </div>
+                <div class="card card-pad management-list-card">
+                    <div class="section-title">
+                        <h2>Horários cadastrados</h2><span class="count-pill" id="schedule-count">0</span>
+                    </div>
+                    <div id="schedule-list" class="management-list">
+                        <div class="empty">Carregando cronograma...</div>
+                    </div>
+                </div>
+            </section>
+            <section class="management-panel" data-panel="feedbacks">
+                <div class="card card-pad">
+                    <div class="management-section-heading">
+                        <div class="section-symbol">✎</div>
+                        <div>
+                            <h2>Feedbacks recebidos</h2>
+                            <p>Acompanhe as mensagens dos alunos e marque-as como lidas.</p>
+                        </div>
+                    </div>
+                    <div id="feedbacks-list" class="management-list">
+                        <div class="empty">Carregando feedbacks...</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="/js/app.js"></script>
+    <script src="/js/shell.js"></script>
+    <script src="/js/gerenciamento.js"></script>
+    <script src="/js/acessibilidade.js"></script>
+</body>
+
+</html>

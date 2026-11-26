@@ -1,0 +1,1559 @@
+/* Este arquivo contém os estilos visuais deste módulo. */
+/* As regras definem layout, cores, tamanhos e comportamento responsivo. */
+
+
+/* =========================================
+   ISE — ACESSIBILIDADE: TEMA CLARO E ESCURO
+   ========================================= */
+
+/* Cores padrão: modo claro */
+:root {
+    color-scheme: light;
+
+    --ink: #111827;
+    --muted: #475569;
+    --line: #d7e0eb;
+    --surface: #ffffff;
+    --background: #f5f8fc;
+    --blue: #0051d5;
+    --blue-dark: #003f9f;
+    --blue-soft: #eaf2ff;
+}
+
+/* Cores globais: modo escuro */
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --ink: #f1f5f9;
+    --muted: #c0cada;
+    --line: #39465a;
+    --surface: #1e293b;
+    --background: #0b1220;
+    --blue: #8ab4ff;
+    --blue-dark: #a9c7ff;
+    --blue-soft: #253858;
+}
+
+/* Fundo e textos gerais */
+html[data-theme="dark"] body {
+    color: var(--ink);
+    background: #0b1220;
+}
+
+/* Barra superior */
+html[data-theme="dark"] .app-bar {
+    background: rgba(15, 23, 42, 0.97);
+    border-color: var(--line);
+}
+
+/* Identificação do usuário */
+html[data-theme="dark"] .user-chip {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+/* Menus laterais */
+html[data-theme="dark"] .sidebar {
+    background: var(--surface);
+    border-color: var(--line);
+}
+
+html[data-theme="dark"] .side-link {
+    color: var(--ink);
+}
+
+html[data-theme="dark"] .side-link:hover,
+html[data-theme="dark"] .side-link.active {
+    background: var(--blue-soft);
+    color: #ffffff;
+}
+
+/* Cartões e áreas de conteúdo */
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .feature,
+html[data-theme="dark"] .class-chip {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html[data-theme="dark"] .lead,
+html[data-theme="dark"] .eyebrow {
+    color: var(--muted);
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+    color: var(--ink);
+    background: #111c2e;
+    border-color: var(--line);
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+    color: #b0bdcf;
+}
+
+/* Botão de tema no canto superior direito */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 180ms ease,
+                color 180ms ease,
+                border-color 180ms ease;
+}
+
+.theme-toggle:hover {
+    border-color: var(--blue);
+}
+
+.theme-icon {
+    font-size: 21px;
+    line-height: 1;
+}
+
+.theme-icon-moon {
+    display: none;
+}
+
+/* No modo escuro, mostrar a lua */
+html[data-theme="dark"] .theme-icon-sun {
+    display: none;
+}
+
+html[data-theme="dark"] .theme-icon-moon {
+    display: inline;
+}
+
+/* Destaque visível para navegação pelo teclado */
+.theme-toggle:focus-visible {
+    outline: 3px solid #ffbf47;
+    outline-offset: 4px;
+}
+
+/* Ajuste para telas pequenas */
+@media (max-width: 600px) {
+    .app-bar {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .app-bar-actions {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .theme-toggle {
+        min-height: 44px;
+    }
+
+    .theme-toggle-label {
+        display: none;
+    }
+}
+
+/* Respeitar a preferência por menos movimento */
+@media (prefers-reduced-motion: reduce) {
+    .theme-toggle {
+        transition: none;
+    }
+
+    
+}
+
+
+/* =========================================
+   CORREÇÕES DE CONTRASTE — MODO ESCURO
+   ========================================= */
+
+/* Garantir cores corretas nos textos comuns */
+html[data-theme="dark"] body,
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] p,
+html[data-theme="dark"] label,
+html[data-theme="dark"] li,
+html[data-theme="dark"] strong {
+    color: var(--ink);
+}
+
+/* Corrigir o texto com degradê da identificação da sala */
+html[data-theme="dark"] .class-chip {
+    background: none;
+    -webkit-background-clip: border-box;
+    -webkit-text-fill-color: var(--ink);
+    color: var(--ink);
+}
+
+/* Rótulos dos campos de formulários */
+html[data-theme="dark"] .field label {
+    color: var(--ink);
+}
+
+/* Cartões de listas e textos descritivos */
+html[data-theme="dark"] .list-item {
+    background: var(--surface);
+    border-color: var(--line);
+}
+
+html[data-theme="dark"] .list-item p,
+html[data-theme="dark"] .class-meta,
+html[data-theme="dark"] .subject span,
+html[data-theme="dark"] .stat-label,
+html[data-theme="dark"] .schedule th,
+html[data-theme="dark"] .schedule td span,
+html[data-theme="dark"] .meta-line {
+    color: var(--muted);
+}
+
+/* Disciplinas e códigos */
+html[data-theme="dark"] .subject,
+html[data-theme="dark"] .code-pill {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html[data-theme="dark"] .code-pill {
+    color: var(--ink);
+}
+
+/* Decoração dos cartões de turma */
+html[data-theme="dark"] .class-card::after {
+    background: #293750;
+}
+
+/* Navegação lateral */
+html[data-theme="dark"] .side-link {
+    color: var(--ink);
+}
+
+html[data-theme="dark"] .side-link:hover,
+html[data-theme="dark"] .side-link.active {
+    background: var(--blue-soft);
+    color: var(--ink);
+}
+
+html[data-theme="dark"] .side-icon {
+    background: #293750;
+    color: var(--ink);
+}
+
+/* Links e cartões clicáveis */
+html[data-theme="dark"] .feature {
+    color: var(--ink);
+}
+
+html[data-theme="dark"] .feature span {
+    color: var(--muted);
+}
+
+/* Avisos e mensagens */
+html[data-theme="dark"] .notice.info {
+    background: #1c3558;
+    color: #dbeafe;
+}
+
+html[data-theme="dark"] .notice.success {
+    background: #123b30;
+    color: #c5f7df;
+}
+
+html[data-theme="dark"] .notice.error {
+    background: #4b2029;
+    color: #ffe1e6;
+}
+
+/* Etiquetas */
+html[data-theme="dark"] .tag {
+    background: #253858;
+    color: #dbeafe;
+}
+
+html[data-theme="dark"] .tag.green {
+    background: #123b30;
+    color: #c5f7df;
+}
+
+/* Botões secundários */
+html[data-theme="dark"] .btn-secondary {
+    background: #253858;
+    color: #dbeafe;
+}
+
+html[data-theme="dark"] .btn-danger {
+    background: #4b2029;
+    color: #ffe1e6;
+}
+
+/* Opções e cartões de enquetes */
+html[data-theme="dark"] .poll-card {
+    background: var(--surface);
+    border-color: var(--line);
+}
+
+html[data-theme="dark"] .poll-option {
+    color: var(--ink);
+}
+
+/* Tabelas */
+html[data-theme="dark"] .schedule th,
+html[data-theme="dark"] .schedule td {
+    border-color: var(--line);
+}
+
+/* Seleção de texto */
+html[data-theme="dark"] ::selection {
+    color: #ffffff;
+    background: #245db5;
+}
+
+
+/* Correção do contraste dos cartões do pódio no ranking */
+html[data-theme="dark"] .podium-card {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #475569;
+}
+
+html[data-theme="dark"] .podium-card strong {
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .podium-card span {
+    color: #cbd5e1;
+}
+
+
+
+/* =========================================
+   PAINEL FLUTUANTE DE ACESSIBILIDADE
+   ========================================= */
+
+.accessibility-trigger {
+    position: fixed;
+    right: 20px;
+    bottom: 24px;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 52px;
+    min-height: 52px;
+    padding: 12px 16px;
+    border: 2px solid #ffffff;
+    border-radius: 999px;
+    background: #064fc4;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 25%);
+}
+
+.accessibility-trigger:hover {
+    background: #003b96;
+}
+
+.accessibility-trigger:focus-visible,
+.accessibility-close:focus-visible,
+.accessibility-panel button:focus-visible {
+    outline: 3px solid #ffbf47;
+    outline-offset: 4px;
+}
+
+.accessibility-panel {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    bottom: 88px;
+    z-index: 10001;
+    width: min(360px, calc(100vw - 32px));
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+    padding: 20px;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #172033;
+    box-shadow: 0 12px 36px rgb(0 0 0 / 25%);
+    font-size: 16px;
+}
+
+.accessibility-panel[hidden] {
+    display: none;
+}
+
+.accessibility-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.accessibility-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: inherit;
+}
+
+.accessibility-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid #64748b;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #172033;
+    font: inherit;
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+
+.accessibility-description {
+    margin: 0 0 16px;
+    color: #475569;
+    line-height: 1.5;
+}
+
+.accessibility-options {
+    display: grid;
+    gap: 12px;
+}
+
+.accessibility-option {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #172033;
+}
+
+.accessibility-option strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.accessibility-option button {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #64748b;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #172033;
+    font: inherit;
+    cursor: pointer;
+}
+
+html[data-theme="dark"] .accessibility-panel {
+    border-color: #64748b;
+    background: #111c2e;
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .accessibility-description {
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .accessibility-option {
+    border-color: #475569;
+    background: #1e293b;
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .accessibility-close,
+html[data-theme="dark"] .accessibility-option button {
+    border-color: #94a3b8;
+    background: #263449;
+    color: #ffffff;
+}
+
+@media (max-width: 480px) {
+    .accessibility-trigger {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .accessibility-panel {
+        top: 12px;
+        right: 12px;
+        bottom: 76px;
+        width: calc(100vw - 24px);
+        max-height: calc(100dvh - 100px);
+        padding: 16px;
+    }
+}
+ 
+/* Controles do painel de acessibilidade */
+.accessibility-option button + button {
+    margin-left: 4px;
+    margin-top: 6px;
+}
+
+.accessibility-option button:hover {
+    border-color: #064fc4;
+    background: #eaf2ff;
+    color: #172033;
+}
+
+html[data-theme="dark"] .accessibility-option button:hover {
+    background: #344a68;
+    color: #ffffff;
+}
+
+
+
+/* ==========================================
+   ISE — PAINEL DE ACESSIBILIDADE REFINADO
+   ========================================== */
+
+:root {
+    --accessibility-accent: #155eef;
+    --accessibility-font-scale: 100%;
+    --accessibility-letter-spacing: 0em;
+    --accessibility-line-height: 1.5;
+}
+
+/* Aplicar as preferências ao conteúdo da página */
+body {
+    font-size: var(--accessibility-font-scale, 100%);
+    letter-spacing: var(--accessibility-letter-spacing, 0em);
+    line-height: var(--accessibility-line-height, 1.5);
+}
+
+/* Botão flutuante */
+.accessibility-trigger {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 10000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 0 20px;
+    border: 2px solid #ffffff;
+    border-radius: 16px;
+    background: #155eef;
+    color: #ffffff;
+    box-shadow: 0 8px 28px rgb(15 23 42 / 24%);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 160ms ease, background 160ms ease;
+}
+
+.accessibility-trigger:hover {
+    background: #1048bc;
+    transform: translateY(-2px);
+}
+
+.accessibility-trigger-icon {
+    font-size: 23px;
+    line-height: 1;
+}
+
+/* Janela do painel */
+.accessibility-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    bottom: 94px;
+    z-index: 10001;
+    display: flex;
+    flex-direction: column;
+    width: min(390px, calc(100vw - 40px));
+    max-height: calc(100dvh - 134px);
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #dbe3ef;
+    border-radius: 22px;
+    background: #ffffff;
+    color: #172033;
+    box-shadow: 0 24px 70px rgb(15 23 42 / 25%);
+    font-size: 15px;
+    letter-spacing: normal;
+    line-height: 1.5;
+}
+
+.accessibility-panel[hidden] {
+    display: none !important;
+}
+
+/* Cabeçalho */
+.accessibility-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 22px 20px;
+    border-bottom: 1px solid #e5eaf2;
+    background: #f8faff;
+}
+
+.accessibility-heading {
+    min-width: 0;
+}
+
+.accessibility-kicker {
+    display: block;
+    margin-bottom: 6px;
+    color: #155eef;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.accessibility-heading h2 {
+    margin: 0;
+    color: #172033;
+    font-size: 23px;
+    font-weight: 750;
+    line-height: 1.25;
+}
+
+.accessibility-heading p {
+    margin: 7px 0 0;
+    color: #526078;
+    font-size: 13px;
+}
+
+.accessibility-close {
+    display: grid;
+    flex: 0 0 44px;
+    place-items: center;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    border: 1px solid #d4dceb;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #172033;
+    font-size: 27px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* Área rolável */
+.accessibility-content {
+    display: grid;
+    gap: 14px;
+    padding: 18px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* Cada grupo de configurações */
+.accessibility-section {
+    padding: 16px;
+    border: 1px solid #e0e6f0;
+    border-radius: 16px;
+    background: #ffffff;
+}
+
+.accessibility-section-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 14px;
+}
+
+.accessibility-section-icon {
+    display: grid;
+    flex: 0 0 42px;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #edf3ff;
+    color: #155eef;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.accessibility-section-title > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.accessibility-section-title h3 {
+    margin: 0;
+    color: #172033;
+    font-size: 14px;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.accessibility-section-title p {
+    margin: 3px 0 0;
+    color: #596780;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.accessibility-section-title output {
+    color: #155eef;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* Controle deslizante */
+.accessibility-slider {
+    display: block;
+    width: 100%;
+    min-height: 30px;
+    margin: 6px 0;
+    accent-color: #155eef;
+    cursor: pointer;
+}
+
+.accessibility-range-labels {
+    display: flex;
+    justify-content: space-between;
+    color: #596780;
+    font-size: 12px;
+}
+
+/* Botões dos controles */
+.accessibility-button-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.accessibility-button-row button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #172033;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.accessibility-button-row button:nth-child(2) {
+    flex: 1;
+}
+
+.accessibility-button-row button:hover,
+.accessibility-reset:hover {
+    border-color: #155eef;
+    background: #edf3ff;
+}
+
+.accessibility-reset {
+    min-height: 40px;
+    margin-top: 10px;
+    padding: 7px 10px;
+    border: 1px solid #d4dceb;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #33415b;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+/* Rodapé fixo */
+.accessibility-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    border-top: 1px solid #e5eaf2;
+    background: #f8faff;
+}
+
+.accessibility-saved {
+    color: #526078;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.accessibility-reset-all {
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #172033;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+/* Foco visível para teclado */
+.accessibility-trigger:focus-visible,
+.accessibility-panel button:focus-visible,
+.accessibility-slider:focus-visible {
+    outline: 3px solid #e9a23b;
+    outline-offset: 3px;
+}
+
+/* Modo escuro */
+html[data-theme="dark"] .accessibility-panel {
+    border-color: #475569;
+    background: #111c2e;
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .accessibility-header,
+html[data-theme="dark"] .accessibility-footer {
+    border-color: #39465a;
+    background: #172338;
+}
+
+html[data-theme="dark"] .accessibility-heading h2,
+html[data-theme="dark"] .accessibility-section-title h3 {
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .accessibility-heading p,
+html[data-theme="dark"] .accessibility-section-title p,
+html[data-theme="dark"] .accessibility-range-labels,
+html[data-theme="dark"] .accessibility-saved {
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .accessibility-section {
+    border-color: #39465a;
+    background: #1e293b;
+}
+
+html[data-theme="dark"] .accessibility-section-icon {
+    background: #293d5b;
+    color: #c6dcff;
+}
+
+html[data-theme="dark"] .accessibility-close,
+html[data-theme="dark"] .accessibility-button-row button,
+html[data-theme="dark"] .accessibility-reset,
+html[data-theme="dark"] .accessibility-reset-all {
+    border-color: #64748b;
+    background: #263449;
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .accessibility-button-row button:hover,
+html[data-theme="dark"] .accessibility-reset:hover,
+html[data-theme="dark"] .accessibility-reset-all:hover {
+    background: #344a68;
+}
+
+/* Telas pequenas */
+@media (max-width: 480px) {
+    .accessibility-trigger {
+        right: 14px;
+        bottom: 14px;
+        min-height: 50px;
+        padding: 0 15px;
+        border-radius: 14px;
+    }
+
+    .accessibility-panel {
+        top: 10px;
+        right: 10px;
+        bottom: 76px;
+        width: calc(100vw - 20px);
+        max-height: calc(100dvh - 86px);
+        border-radius: 18px;
+    }
+
+    .accessibility-header {
+        padding: 18px 16px;
+    }
+
+    .accessibility-content {
+        padding: 12px;
+    }
+
+    .accessibility-section {
+        padding: 13px;
+    }
+
+    .accessibility-footer {
+        padding: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .accessibility-trigger {
+        transition: none;
+    }
+}
+
+
+/* =====================================================
+   ETAPA 1 — ALTO CONTRASTE
+   Independente do tema claro/escuro e com cores explícitas.
+   ===================================================== */
+html[data-high-contrast="true"] {
+    --ink: #000000;
+    --muted: #262626;
+    --line: #000000;
+    --surface: #ffffff;
+    --background: #ffffff;
+    --blue: #0039a6;
+    --blue-dark: #002b80;
+    --blue-soft: #e5edff;
+}
+
+html[data-high-contrast="true"] body {
+    color: #000000;
+    background-color: #ffffff;
+}
+
+html[data-high-contrast="true"] body :where(
+    p, li, label, small, strong, em, h1, h2, h3, h4, h5, h6,
+    .lead, .eyebrow, .list-item p, .class-meta, .meta-line,
+    .stat-label, .subject span, .feature span
+) {
+    text-shadow: none;
+}
+
+html[data-high-contrast="true"] a {
+    color: #0039a6;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+html[data-high-contrast="true"] button,
+html[data-high-contrast="true"] input,
+html[data-high-contrast="true"] select,
+html[data-high-contrast="true"] textarea,
+html[data-high-contrast="true"] .card,
+html[data-high-contrast="true"] .feature,
+html[data-high-contrast="true"] .podium-card,
+html[data-high-contrast="true"] .list-item,
+html[data-high-contrast="true"] .class-chip,
+html[data-high-contrast="true"] .code-pill,
+html[data-high-contrast="true"] .subject,
+html[data-high-contrast="true"] .poll-card {
+    border: 2px solid #000000;
+}
+
+html[data-high-contrast="true"] :where(
+    .card, .feature, .podium-card, .list-item, .class-chip,
+    .code-pill, .subject, .poll-card, input, select, textarea
+) {
+    color: #000000;
+    background-color: #ffffff;
+}
+
+html[data-high-contrast="true"] :where(
+    button, .btn, .side-link, .tag, .notice, .poll-option
+) {
+    text-shadow: none;
+}
+
+html[data-high-contrast="true"] :focus-visible {
+    outline: 3px solid #a000a0;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 2px #ffffff;
+}
+
+/* Preserva o painel de acessibilidade legível quando o alto contraste está ativo. */
+html[data-high-contrast="true"] .accessibility-panel {
+    color: #111827;
+    background: #ffffff;
+    border: 2px solid #000000;
+}
+
+/* Variante de alto contraste para tema escuro: branco sobre preto. */
+html[data-theme="dark"][data-high-contrast="true"] {
+    --ink: #ffffff;
+    --muted: #f0f0f0;
+    --line: #ffffff;
+    --surface: #000000;
+    --background: #000000;
+    --blue: #ffff00;
+    --blue-dark: #ffff00;
+    --blue-soft: #202020;
+}
+
+html[data-theme="dark"][data-high-contrast="true"] body {
+    color: #ffffff;
+    background-color: #000000;
+}
+
+html[data-theme="dark"][data-high-contrast="true"] :where(
+    .card, .feature, .podium-card, .list-item, .class-chip,
+    .code-pill, .subject, .poll-card, input, select, textarea
+) {
+    color: #ffffff;
+    background-color: #000000;
+    border-color: #ffffff;
+}
+
+html[data-theme="dark"][data-high-contrast="true"] a {
+    color: #ffff00;
+}
+
+html[data-theme="dark"][data-high-contrast="true"] .accessibility-panel {
+    color: #ffffff;
+    background: #000000;
+    border-color: #ffffff;
+}
+
+/* =====================================================
+   ETAPA 2 — FILTROS DE DALTONISMO
+   São simulações visuais aproximadas, não ferramentas médicas.
+   Aplicadas aos elementos de primeiro nível do site, sem filtrar
+   o painel flutuante nem o botão que o abre.
+   ===================================================== */
+html[data-color-vision="protanopia"] body > :not(#accessibility-trigger):not(#accessibility-panel):not(#ise-color-filter-defs):not([vw]):not(.vpw-container):not([vw-plugin-wrapper]) {
+    filter: url(#ise-protanopia-filter);
+}
+
+html[data-color-vision="deuteranopia"] body > :not(#accessibility-trigger):not(#accessibility-panel):not(#ise-color-filter-defs):not([vw]):not(.vpw-container):not([vw-plugin-wrapper]) {
+    filter: url(#ise-deuteranopia-filter);
+}
+
+html[data-color-vision="tritanopia"] body > :not(#accessibility-trigger):not(#accessibility-panel):not(#ise-color-filter-defs):not([vw]):not(.vpw-container):not([vw-plugin-wrapper]) {
+    filter: url(#ise-tritanopia-filter);
+}
+
+html[data-color-vision="achromatopsia"] body > :not(#accessibility-trigger):not(#accessibility-panel):not(#ise-color-filter-defs):not([vw]):not(.vpw-container):not([vw-plugin-wrapper]) {
+    filter: grayscale(100%);
+}
+
+/* Evita efeitos inesperados em conteúdo incorporado e respeita menos movimento. */
+.accessibility-panel,
+.accessibility-trigger {
+    filter: none !important;
+}
+
+.accessibility-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    cursor: pointer;
+}
+
+.accessibility-toggle-row strong,
+.accessibility-toggle-description {
+    display: block;
+}
+
+.accessibility-toggle-description,
+.accessibility-note {
+    margin-top: 5px;
+    color: #526078;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.accessibility-toggle-row input {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    accent-color: #155eef;
+}
+
+.accessibility-field-label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: 650;
+}
+
+.accessibility-select {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid #94a3b8;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #172033;
+    font: inherit;
+}
+
+html[data-theme="dark"] .accessibility-toggle-description,
+html[data-theme="dark"] .accessibility-note {
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .accessibility-select {
+    border-color: #64748b;
+    background: #263449;
+    color: #ffffff;
+}
+
+
+
+/* Ajustes dos controles de alto contraste e daltonismo nos dois temas. */
+html[data-high-contrast="true"] .accessibility-toggle-description,
+html[data-high-contrast="true"] .accessibility-note,
+html[data-high-contrast="true"] .accessibility-field-label {
+    color: #111827;
+}
+
+html[data-theme="dark"][data-high-contrast="true"] .accessibility-toggle-description,
+html[data-theme="dark"][data-high-contrast="true"] .accessibility-note,
+html[data-theme="dark"][data-high-contrast="true"] .accessibility-field-label {
+    color: #ffffff;
+}
+
+html[data-high-contrast="true"] .accessibility-select {
+    color: #000000;
+    background: #ffffff;
+    border: 2px solid #000000;
+}
+
+html[data-theme="dark"][data-high-contrast="true"] .accessibility-select {
+    color: #ffffff;
+    background: #000000;
+    border-color: #ffffff;
+}
+
+
+/* =====================================================
+   TEMA CLARO/ESCURO — TELAS DE LOGIN E CADASTRO
+   O botão fica fixo no canto superior direito nessas telas.
+   ===================================================== */
+.theme-toggle-floating {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    z-index: 10002;
+    min-height: 44px;
+    box-shadow: 0 4px 16px rgb(15 23 42 / 14%);
+}
+
+/* Tema claro: preserva o desenho original e garante cores coerentes. */
+html[data-theme="light"] body:has(.login-container),
+html[data-theme="light"] body:has(.registration-card) {
+    color: #191c1e;
+    background-color: #f5f8fc;
+}
+
+html[data-theme="light"] .login-container,
+html[data-theme="light"] .registration-card {
+    background-color: #ffffff;
+    color: #191c1e;
+    border-color: #d7e0eb;
+}
+
+/* Tema escuro — login */
+html[data-theme="dark"] body:has(.login-container) {
+    color: #f1f5f9;
+    background: linear-gradient(135deg, #0b1220 0%, #111c2e 55%, #172338 100%);
+}
+
+html[data-theme="dark"] .login-container {
+    color: #f1f5f9;
+    background: #1e293b;
+    border-color: #475569;
+    box-shadow: 0 12px 36px rgb(0 0 0 / 28%);
+}
+
+html[data-theme="dark"] .login-header h1,
+html[data-theme="dark"] .login-header p,
+html[data-theme="dark"] .login-form label,
+html[data-theme="dark"] .login-footer,
+html[data-theme="dark"] .login-footer span {
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .login-form a,
+html[data-theme="dark"] .login-footer a {
+    color: #a9c7ff;
+}
+
+html[data-theme="dark"] .login-form .input-container {
+    background: #111c2e;
+    border-color: #64748b;
+}
+
+html[data-theme="dark"] .login-form .input-container input {
+    color: #f8fafc;
+    background: transparent;
+    border-color: transparent;
+}
+
+html[data-theme="dark"] .login-form .input-container input::placeholder {
+    color: #c0cada;
+    opacity: 1;
+}
+
+html[data-theme="dark"] .login-form .input-icon {
+    color: #c0cada;
+}
+
+html[data-theme="dark"] .login-button {
+    color: #ffffff;
+    background: #245db5;
+}
+
+/* Tema escuro — cadastro */
+html[data-theme="dark"] body:has(.registration-card) {
+    color: #f1f5f9;
+    background: linear-gradient(135deg, #0b1220 0%, #111c2e 100%);
+}
+
+html[data-theme="dark"] .registration-card {
+    color: #f1f5f9;
+    background-color: #1e293b;
+    border-color: #475569;
+    box-shadow: 0 12px 36px rgb(0 0 0 / 28%);
+}
+
+html[data-theme="dark"] .card-header h1,
+html[data-theme="dark"] .card-header p,
+html[data-theme="dark"] .form-group label,
+html[data-theme="dark"] .card-footer p {
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .input-container {
+    background: #111c2e;
+    border-color: #64748b;
+}
+
+html[data-theme="dark"] .input-container input {
+    color: #f8fafc;
+    background-color: transparent;
+    border-color: transparent;
+}
+
+html[data-theme="dark"] .input-container input::placeholder {
+    color: #c0cada;
+    opacity: 1;
+}
+
+html[data-theme="dark"] .input-icon,
+html[data-theme="dark"] .password-toggle {
+    color: #c0cada;
+}
+
+html[data-theme="dark"] .card-footer {
+    background-color: #172338;
+    border-color: #475569;
+}
+
+html[data-theme="dark"] .card-footer a {
+    color: #a9c7ff;
+}
+
+html[data-theme="dark"] .submit-button {
+    color: #ffffff;
+    background-color: #245db5;
+}
+
+/* No alto contraste, os formulários de autenticação também recebem cores explícitas. */
+html[data-high-contrast="true"] body:has(.login-container),
+html[data-high-contrast="true"] body:has(.registration-card) {
+    color: #000000;
+    background: #ffffff;
+}
+
+html[data-high-contrast="true"] .login-container,
+html[data-high-contrast="true"] .registration-card {
+    color: #000000;
+    background: #ffffff;
+    border: 2px solid #000000;
+}
+
+html[data-high-contrast="true"] .login-header h1,
+html[data-high-contrast="true"] .login-header p,
+html[data-high-contrast="true"] .login-form label,
+html[data-high-contrast="true"] .login-footer,
+html[data-high-contrast="true"] .login-footer span,
+html[data-high-contrast="true"] .card-header h1,
+html[data-high-contrast="true"] .card-header p,
+html[data-high-contrast="true"] .form-group label,
+html[data-high-contrast="true"] .card-footer p {
+    color: #000000;
+}
+
+html[data-high-contrast="true"] .login-form .input-container,
+html[data-high-contrast="true"] .input-container {
+    background: #ffffff;
+    border: 2px solid #000000;
+}
+
+html[data-high-contrast="true"] .login-form .input-container input,
+html[data-high-contrast="true"] .input-container input {
+    color: #000000;
+    background: #ffffff;
+}
+
+html[data-high-contrast="true"] .login-form a,
+html[data-high-contrast="true"] .login-footer a,
+html[data-high-contrast="true"] .card-footer a {
+    color: #0039a6;
+}
+
+html[data-theme="dark"][data-high-contrast="true"] body:has(.login-container),
+html[data-theme="dark"][data-high-contrast="true"] body:has(.registration-card) {
+    color: #ffffff;
+    background: #000000;
+}
+
+html[data-theme="dark"][data-high-contrast="true"] .login-container,
+html[data-theme="dark"][data-high-contrast="true"] .registration-card,
+html[data-theme="dark"][data-high-contrast="true"] .card-footer {
+    color: #ffffff;
+    background: #000000;
+    border-color: #ffffff;
+}
+
+html[data-theme="dark"][data-high-contrast="true"] .login-header h1,
+html[data-theme="dark"][data-high-contrast="true"] .login-header p,
+html[data-theme="dark"][data-high-contrast="true"] .login-form label,
+html[data-theme="dark"][data-high-contrast="true"] .login-footer,
+html[data-theme="dark"][data-high-contrast="true"] .login-footer span,
+html[data-theme="dark"][data-high-contrast="true"] .card-header h1,
+html[data-theme="dark"][data-high-contrast="true"] .card-header p,
+html[data-theme="dark"][data-high-contrast="true"] .form-group label,
+html[data-theme="dark"][data-high-contrast="true"] .card-footer p {
+    color: #ffffff;
+}
+
+html[data-theme="dark"][data-high-contrast="true"] .login-form .input-container,
+html[data-theme="dark"][data-high-contrast="true"] .input-container,
+html[data-theme="dark"][data-high-contrast="true"] .login-form .input-container input,
+html[data-theme="dark"][data-high-contrast="true"] .input-container input {
+    color: #ffffff;
+    background: #000000;
+    border-color: #ffffff;
+}
+
+html[data-theme="dark"][data-high-contrast="true"] .login-form a,
+html[data-theme="dark"][data-high-contrast="true"] .login-footer a,
+html[data-theme="dark"][data-high-contrast="true"] .card-footer a {
+    color: #ffff00;
+}
+
+@media (max-width: 600px) {
+    .theme-toggle-floating {
+        top: 12px;
+        right: 12px;
+        padding: 8px 10px;
+    }
+}
+
+
+/* Correções finais: logo por tema e estabilidade do VLibras com filtros de cor. */
+img.logo-ise, img.logo { object-fit: contain; }
+html[data-theme="dark"] img[data-logo-dark] { color-scheme: dark; }
+/* O filtro de daltonismo não deve criar um novo contexto para o widget flutuante. */
+body > [vw], body > [vw-plugin-wrapper], body > .vpw-container, [vw] {
+    filter: none !important;
+}
+body > [vw], body > [vw-plugin-wrapper], body > .vpw-container {
+    position: fixed !important;
+    z-index: 2147483000 !important;
+    right: 12px !important;
+    bottom: 12px !important;
+}
+
+/* Compatibilidade de componentes restantes com o modo escuro */
+html[data-theme="dark"] .section-title,
+html[data-theme="dark"] .management-section-heading,
+html[data-theme="dark"] .management-item,
+html[data-theme="dark"] .management-tabs,
+html[data-theme="dark"] .management-tab,
+html[data-theme="dark"] .empty,
+html[data-theme="dark"] .loading,
+html[data-theme="dark"] .class-card,
+html[data-theme="dark"] .calendar-card,
+html[data-theme="dark"] .month,
+html[data-theme="dark"] .form-actions {
+    color: var(--ink);
+    border-color: var(--line);
+}
+html[data-theme="dark"] .management-tab { background: var(--surface); }
+html[data-theme="dark"] .management-tab.active { background: var(--blue-soft); color: var(--ink); }
+html[data-theme="dark"] .management-nav,
+html[data-theme="dark"] .management-nav.active,
+html[data-theme="dark"] .management-nav:hover { background: var(--blue-soft); color: var(--ink); }
+html[data-theme="dark"] .management-item,
+html[data-theme="dark"] .empty,
+html[data-theme="dark"] .loading { background: var(--surface); }
+html[data-theme="dark"] .btn-ghost,
+html[data-theme="dark"] .btn-secondary,
+html[data-theme="dark"] button:not(.btn-primary):not(.btn-danger) { color: var(--ink); border-color: var(--line); }
+html[data-theme="dark"] .profile-button {
+    background: #253858;
+    color: #f1f5f9;
+    border-color: #64748b;
+}
+html[data-theme="dark"] .profile-button:hover {
+    background: #334e7d;
+    color: #ffffff;
+    border-color: #8ab4ff;
+}
+html[data-theme="dark"] table { color: var(--ink); }
+html[data-theme="dark"] .poll-bar { background: #334155; }
+html[data-theme="dark"] .poll-option { background: var(--surface); border-color: var(--line); }
+html[data-theme="dark"] .calendar-event { background: var(--background); }
+
+html[data-theme="dark"] .management-tabs,
+html[data-theme="dark"] .management-item,
+html[data-theme="dark"] .page-nav button,
+html[data-theme="dark"] .feedback-card,
+html[data-theme="dark"] .management-item p { background: var(--surface); color: var(--ink); border-color: var(--line); }
+html[data-theme="dark"] .management-item p,
+html[data-theme="dark"] .management-section-heading p { color: var(--muted); }
+html[data-theme="dark"] .section-symbol { background: #173b35; color: #b9f3d8; }
+html[data-theme="dark"] .poll-option-preview span { background: #293750; color: var(--ink); }
+html[data-theme="dark"] .login-page,
+html[data-theme="dark"] .login-card,
+html[data-theme="dark"] .input-container input { background: var(--surface); color: var(--ink); border-color: var(--line); }
+html[data-theme="dark"] .input-container input:focus { background: #111c2e; }
+
+/* Campos em foco: mantém contraste em todas as telas e componentes de formulário. */
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):focus,
+html[data-theme="dark"] textarea:focus,
+html[data-theme="dark"] select:focus {
+    background: #111c2e !important;
+    color: var(--ink) !important;
+    border-color: var(--blue) !important;
+    box-shadow: 0 0 0 4px rgb(138 180 255 / 22%) !important;
+    outline: none;
+}
+
+/* O ranking possui gradientes próprios no modo escuro; estes seletores específicos evitam que a regra genérica de .podium-card os substitua. */
+html[data-theme="dark"] .podium-card.podium-rank-1 {
+    background: linear-gradient(160deg, #8fc5ff 0%, #3b82f6 48%, #1d4ed8 100%);
+    border-color: #9dccff;
+    color: #071a3a;
+}
+html[data-theme="dark"] .podium-card.podium-rank-2 {
+    background: linear-gradient(160deg, #c5e1fa 0%, #6b9bc5 48%, #315b86 100%);
+    border-color: #9dc5e5;
+    color: #0b2038;
+}
+html[data-theme="dark"] .podium-card.podium-rank-3 {
+    background: linear-gradient(160deg, #7898b8 0%, #465f79 52%, #26384d 100%);
+    border-color: #6f8eae;
+    color: #eef6ff;
+}
+html[data-theme="dark"] .podium-card.podium-rank-1 .podium-position { color: #06285e; }
+html[data-theme="dark"] .podium-card.podium-rank-2 .podium-position { color: #12385e; }
+html[data-theme="dark"] .podium-card.podium-rank-3 .podium-position { color: #e1effc; }
+
+html[data-theme="dark"] .podium-card.podium-rank-2 { color: #f1f7ff; }
+html[data-theme="dark"] .podium-card.podium-rank-2 .podium-position { color: #edf6ff; }
+
+
+/* Ponteiros ampliados: o SVG embutido evita depender de arquivos externos. */
+html[data-mouse-size="large"] body,
+html[data-mouse-size="large"] body * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5 2l18 17-8 1 5 9-4 2-5-9-5 6z' fill='white' stroke='black' stroke-width='2'/%3E%3C/svg%3E") 5 2, auto !important;
+}
+
+html[data-mouse-size="extra-large"] body,
+html[data-mouse-size="extra-large"] body * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M7 3l27 25-12 2 8 14-6 3-8-14-8 10z' fill='white' stroke='black' stroke-width='3'/%3E%3C/svg%3E") 7 3, auto !important;
+}
+
+/* Balão reutilizável para o texto explicativo de imagens, links e botões. */
+.ise-hover-description {
+    position: fixed;
+    z-index: 20000;
+    max-width: min(320px, calc(100vw - 24px));
+    padding: 9px 12px;
+    border: 1px solid #ffffff;
+    border-radius: 8px;
+    background: #111827;
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 28%);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+}
+
+.ise-hover-description[hidden] { display: none; }
+.ise-hover-description[data-placement="below"] { transform: translate(-50%, 0); }
+
+html[data-theme="dark"] .ise-hover-description {
+    background: #f8fafc;
+    color: #111827;
+    border-color: #111827;
+}
+
+/* Refinamento do popup: cabeçalho, conteúdo e rodapé pertencem à mesma janela. */
+.accessibility-panel {
+    inset: 16px 16px 88px auto;
+    width: min(440px, calc(100vw - 32px));
+    max-height: calc(100dvh - 104px);
+}
+.accessibility-header,
+.accessibility-footer { flex: 0 0 auto; }
+.accessibility-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+}
+.accessibility-section-title h3 { font-size: 16px; }
+.accessibility-section-title p,
+.accessibility-toggle-description,
+.accessibility-note,
+.accessibility-field-label { font-size: 14px; }
+.accessibility-section { min-width: 0; }
+.accessibility-section p,
+.accessibility-section h3,
+.accessibility-section label { overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+    .accessibility-trigger { right: 16px; bottom: 16px; }
+    .accessibility-panel {
+        top: 12px;
+        right: 12px;
+        bottom: 82px;
+        width: calc(100vw - 24px);
+        max-height: calc(100dvh - 94px);
+        border-radius: 18px;
+    }
+    .accessibility-header { padding: 20px 18px 16px; }
+    .accessibility-content { padding: 14px; }
+    .accessibility-section { padding: 15px; }
+    .accessibility-footer { align-items: flex-start; flex-wrap: wrap; }
+    .accessibility-saved { font-size: 13px; }
+}
+
+/* O texto ampliado deve continuar refluindo dentro dos componentes. */
+html[data-font-scale] body,
+html[data-font-scale] body * { overflow-wrap: anywhere; }
+html[data-font-scale] .btn,
+html[data-font-scale] .side-link,
+html[data-font-scale] .management-tab { white-space: normal; }
+html[data-font-scale] img,
+html[data-font-scale] canvas,
+html[data-font-scale] svg { max-width: 100%; }

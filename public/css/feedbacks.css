@@ -1,0 +1,255 @@
+/* Este arquivo contém os estilos visuais deste módulo. */
+/* As regras definem layout, cores, tamanhos e comportamento responsivo. */
+
+@import url('/css/app.css');
+
+.page-nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.page-nav button {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 9px;
+    padding: 9px 12px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.page-nav button:hover,
+.page-nav button:focus-visible {
+    background: var(--blue-soft);
+    color: var(--blue);
+}
+
+.list-item {
+    margin: 20px;
+}
+
+.feedbacks-page {
+    display: block;
+}
+
+.representative-box,
+.manage-schedule,
+.public-feedback-box {
+    margin-top: 18px;
+}
+
+#form textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 150px;
+    box-sizing: border-box;
+    resize: vertical;
+    overflow: auto;
+}
+
+#form input,
+#form select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.feedback-visibility {
+    margin-top: 14px;
+}
+
+.public-feedback {
+    border-left: 4px solid var(--blue);
+    margin: 12px 0;
+}
+
+.public-feedback-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.anonymous-label {
+    color: var(--muted);
+    font-size: .76rem;
+    font-weight: 700;
+}
+
+.feedback-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+}
+
+.feedback-date {
+    color: var(--muted);
+    font-size: .75rem;
+}
+
+/* Barra de reações agrupada e facilmente identificável. */
+.feedback-reactions {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--background);
+}
+
+.reaction-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 92px;
+    min-height: 34px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 0 11px;
+    background: transparent;
+    color: var(--muted);
+    font-size: .78rem;
+    font-weight: 750;
+    transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.reaction-button:hover,
+.reaction-button:focus-visible {
+    border-color: var(--line);
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.reaction-button:active {
+    transform: scale(.97);
+}
+
+.reaction-button.is-active {
+    background: var(--blue-soft);
+    border-color: #9fc0f7;
+    color: var(--blue);
+}
+
+.reaction-like span:first-child {
+    color: #dc4c6a;
+    font-size: 1.05rem;
+    line-height: 1;
+}
+
+.reaction-dislike span:first-child {
+    color: var(--muted);
+    font-size: 1.2rem;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.reaction-dislike.is-active span:first-child {
+    color: var(--blue);
+}
+
+.reaction-count {
+    min-width: 25px;
+    padding: 3px 5px;
+    text-align: center;
+    font-size: .75rem;
+    font-weight: 850;
+}
+
+.like-count {
+    color: #c43d5b;
+}
+
+.dislike-count {
+    color: var(--muted);
+}
+
+.feedback-reactions button:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+/* O item do grid pode encolher e nunca força o textarea para fora do card. */
+.page-content .grid > *,
+#form.card {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+}
+
+#form.card {
+    overflow: hidden;
+}
+
+html[data-theme="dark"] .feedback-reactions {
+    background: #111c2e;
+    border-color: var(--line);
+}
+
+html[data-theme="dark"] .reaction-button:hover,
+html[data-theme="dark"] .reaction-button:focus-visible {
+    background: #1a2b45;
+    color: var(--ink);
+}
+
+html[data-theme="dark"] .reaction-button.is-active {
+    background: #183f72;
+    color: #b7d5ff;
+    border-color: #477bb9;
+}
+
+@media (max-width: 640px) {
+    .list-item {
+        margin: 10px 0;
+    }
+
+    .meta-line {
+        display: flex;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .feedback-footer {
+        align-items: stretch;
+    }
+
+    .feedback-date {
+        width: 100%;
+    }
+
+    .feedback-reactions {
+        width: 100%;
+        margin-left: 0;
+        justify-content: center;
+    }
+
+    .reaction-button {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .public-feedback .btn-danger {
+        width: 100%;
+    }
+
+    #form.card {
+        padding: 17px;
+    }
+
+    #form textarea {
+        min-height: 130px;
+    }
+}

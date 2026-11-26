@@ -1,0 +1,61 @@
+<!-- Esta página define a estrutura semântica da tela. -->
+<!-- Os scripts e estilos conectados completam seu comportamento. -->
+
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Enquetes | ISE</title>
+    <link rel="stylesheet" href="/css/app.css">
+    <link rel="stylesheet" href="/css/enquetes.css">
+    <link rel="stylesheet" href="/css/acessibilidade.css">
+</head>
+
+<body>
+    <header class="app-bar"><a class="brand" href="/painel.html">
+            <img class="logo-ise" src="/img/logo_ISE.png" alt="logo ISE" data-logo-light="/img/logo_ISE.png" data-logo-dark="/img/logo_ISE_2.png">
+        </a>
+        <div class="app-bar-actions"><span class="user-chip"><span>Conectado como</span> <strong
+                    data-user-name>Usuário</strong></span><button class="btn btn-ghost"
+                data-action="logout">Sair</button></div>
+    </header>
+    <main class="page app-layout">
+        <aside class="sidebar" aria-label="Navegação principal">
+            <div class="sidebar-title">Menu da sala</div><button class="side-link" data-nav="painel"
+                data-current="painel" title="Visão geral"><span class="side-icon">⌂</span><span>Visão
+                    geral</span></button><button class="side-link" data-nav="comunicados" data-current="comunicados"
+                title="Comunicados"><span class="side-icon">▤</span><span>Comunicados</span></button><button
+                class="side-link" data-nav="enquetes" data-current="enquetes" title="Enquetes"><span
+                    class="side-icon">?</span><span>Enquetes</span></button><button class="side-link"
+                data-nav="feedbacks" data-current="feedbacks" title="Feedbacks"><span
+                    class="side-icon">✎</span><span>Feedbacks</span></button><button class="side-link"
+                data-nav="ranking" data-current="ranking" title="Ranking"><span
+                    class="side-icon">★</span><span>Ranking</span></button><button class="side-link"
+                data-nav="cronograma" data-current="cronograma" title="Cronograma"><span
+                    class="side-icon">▦</span><span>Cronograma</span></button><button
+                class="side-link representative-only hidden management-nav" data-nav="gerenciamento"
+                data-current="gerenciamento" data-representative title="Gerenciamento"><span
+                    class="side-icon">⚙</span><span>Gerenciamento</span></button>
+        </aside>
+        <div class="page-content">
+            <section class="page-heading">
+                <div>
+                    <div class="eyebrow">Participação</div>
+                    <h1>Enquetes</h1>
+                    <p class="lead">Vote e acompanhe os resultados em tempo real.</p>
+                </div><button class="btn btn-secondary" id="refresh">Atualizar</button>
+            </section>
+            <section class="card card-pad">
+                <div id="list"></div>
+            </section>
+        </div>
+    </main>
+    <script src="/js/app.js"></script>
+    <script src="/js/shell.js"></script>
+    <script src="/js/enquetes.js"></script>
+    <script src="/js/acessibilidade.js"></script>
+</body>
+
+</html>

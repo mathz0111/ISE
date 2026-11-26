@@ -1,0 +1,86 @@
+<!-- Esta página define a estrutura semântica da tela. -->
+<!-- Os scripts e estilos conectados completam seu comportamento. -->
+
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Feedbacks | ISE</title>
+    <link rel="stylesheet" href="/css/app.css">
+    <link rel="stylesheet" href="/css/feedbacks.css">
+    <link rel="stylesheet" href="/css/acessibilidade.css">
+</head>
+
+<body>
+    <header class="app-bar"><a class="brand" href="/painel.html">
+        <img class="logo-ise" src="/img/logo_ISE.png" alt="logo ISE" data-logo-light="/img/logo_ISE.png" data-logo-dark="/img/logo_ISE_2.png">
+    </a>
+        <div class="app-bar-actions"><span class="user-chip"><span>Conectado como</span> <strong
+                    data-user-name>Usuário</strong></span><button class="btn btn-ghost"
+                data-action="logout">Sair</button></div>
+    </header>
+    <main class="page app-layout">
+        <aside class="sidebar" aria-label="Navegação principal">
+            <div class="sidebar-title">Menu da sala</div><button class="side-link" data-nav="painel"
+                data-current="painel" title="Visão geral"><span class="side-icon">⌂</span><span>Visão
+                    geral</span></button><button class="side-link" data-nav="comunicados" data-current="comunicados"
+                title="Comunicados"><span class="side-icon">▤</span><span>Comunicados</span></button><button
+                class="side-link" data-nav="enquetes" data-current="enquetes" title="Enquetes"><span
+                    class="side-icon">?</span><span>Enquetes</span></button><button class="side-link"
+                data-nav="feedbacks" data-current="feedbacks" title="Feedbacks"><span
+                    class="side-icon">✎</span><span>Feedbacks</span></button><button class="side-link"
+                data-nav="ranking" data-current="ranking" title="Ranking"><span
+                    class="side-icon">★</span><span>Ranking</span></button><button class="side-link"
+                data-nav="cronograma" data-current="cronograma" title="Cronograma"><span
+                    class="side-icon">▦</span><span>Cronograma</span></button><button
+                class="side-link representative-only hidden management-nav" data-nav="gerenciamento" data-current="gerenciamento"
+                data-representative title="Gerenciamento"><span
+                    class="side-icon">⚙</span><span>Gerenciamento</span></button>
+        </aside>
+        <div class="page-content">
+            <section class="page-heading">
+                <div>
+                    <div class="eyebrow">Comunicação</div>
+                    <h1>Feedbacks</h1>
+                    <p class="lead">Envie, edite e acompanhe seus feedbacks.</p>
+                </div>
+            </section>
+            <div class="grid grid-2">
+                <form class="card card-pad" id="form">
+                    <h2>Novo feedback</h2><textarea name="mensagem" required maxlength="1000"
+                        placeholder="Descreva com clareza o que você gostaria de melhorar ou elogiar."></textarea>
+                        <div class="field feedback-visibility"><label for="feedback-visibility">Visibilidade</label><select id="feedback-visibility" name="visibilidade"><option value="Privado">Privado: somente você e os representantes</option><option value="Publico">Público: todos veem, mas você continua anônimo</option></select></div>
+                        <br>
+                        <button class="btn btn-primary">Enviar
+                        feedback</button>
+                </form>
+                <section class="card card-pad">
+                    <div class="section-title">
+                        <h2>Meus feedbacks</h2><button class="btn btn-secondary" id="refresh">Atualizar</button>
+                    </div>
+                    <div id="list"></div>
+                </section>
+            </div>
+            <section class="card card-pad public-feedback-box">
+                <div class="section-title"><h2>Feedbacks públicos da sala</h2><button class="btn btn-secondary" id="refresh-public">Atualizar</button></div>
+                <p class="muted">As mensagens são anônimas. Você pode curtir as contribuições públicas.</p>
+                <div id="public-list"></div>
+            </section>
+            <section class="card card-pad representative-box" data-representative>
+                <div class="section-title">
+                        <h2>Recebidos pelos representantes</h2><button class="btn btn-secondary"
+                        id="refresh-received">Atualizar</button>
+                </div>
+                <div id="received"></div>
+            </section>
+        </div>
+    </main>
+    <script src="/js/app.js"></script>
+    <script src="/js/shell.js"></script>
+    <script src="/js/feedbacks.js"></script>
+    <script src="/js/acessibilidade.js"></script>
+</body>
+
+</html>

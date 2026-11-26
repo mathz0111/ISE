@@ -1,0 +1,8 @@
+/* Este arquivo contém os estilos visuais deste módulo. */
+/* As regras definem layout, cores, tamanhos e comportamento responsivo. */
+
+@import url('/css/app.css');
+.page-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.page-nav button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 12px;color:var(--muted);font-weight:700}
+.page-nav button:hover{background:var(--blue-soft);color:var(--blue)}
+.comunicados-page{display:block}

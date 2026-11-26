@@ -1,0 +1,192 @@
+# Este arquivo descreve configurações e requisições da API para testes.
+# Cada bloco organiza uma chamada e seus parâmetros.
+
+type: collection.insomnia.rest/5.0
+name: Scratch Pad
+meta:
+  id: wrk_scratchpad
+  created: 1709215556475
+  modified: 1709215556475
+  description: ""
+collection:
+  - name: "Testes do ISE "
+    meta:
+      id: fld_34372fbe3db141318b27b31f2fe1ac85
+      created: 1782483594290
+      modified: 1782484979017
+      sortKey: -1782483594290
+      description: ""
+    children:
+      - url: localhost:3000/cadastro
+        name: Cadastro
+        meta:
+          id: req_3f1d1694ed7e41be9210e1ef8102b40c
+          created: 1749034214633
+          modified: 1782483597887
+          isPrivate: false
+          description: ""
+          sortKey: -1782483597846
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"nome": "Vinicius",
+            	"email": "vini@gmail.com",
+            	"senha": "123",
+            	"telefone": "19 9898989"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.1.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:3000/login
+        name: Login
+        meta:
+          id: req_e2db384636f3412d9a444971459140d9
+          created: 1782483605098
+          modified: 1782484015715
+          isPrivate: false
+          description: ""
+          sortKey: -1782483597946
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"nome": "Vinicius",
+            	"email": "vini@gmail.com",
+            	"senha": "123",
+            	"telefone": "19 9898989"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.4.0
+        authentication:
+          type: bearer
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:3000/comunicados
+        name: Comunicados
+        meta:
+          id: req_51b864846bc7443fa74b8d6fcbae83ec
+          created: 1782484031246
+          modified: 1782484569096
+          isPrivate: false
+          description: ""
+          sortKey: -1782483598046
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"titulo": "Camisetas",
+            	"descricao": "Começou a fabricação das camisas",
+            	"assunto": "Camisetas do interclasse",
+            	"id_classe": "1234"
+            } 
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.4.0
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibm9tZSI6IlZpbmljaXVzIiwiZW1haWwiOiJ2aW5pQGdtYWlsLmNvbSIsImlhdCI6MTc4MjQ4NDAxNywiZXhwIjoxNzgyNDg3NjE3fQ.iKx4lCQsHGlAb6qc6EXn5mTmJElbfxm-AGlAOsua-B0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:3000/usuarios/1
+        name: Atualizar Usuario
+        meta:
+          id: req_a92b0341d2094dcd9d7b2db5585ecd1c
+          created: 1782484624859
+          modified: 1782484859502
+          isPrivate: false
+          description: ""
+          sortKey: -1782483598146
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"nome": "Vinicius",
+            	"email": "vinid@gmail.com",
+            	"senha": "123",
+            	"telefone": "19 9898989"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.4.0
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibm9tZSI6IlZpbmljaXVzIiwiZW1haWwiOiJ2aW5pQGdtYWlsLmNvbSIsImlhdCI6MTc4MjQ4NDcyNSwiZXhwIjoxNzgyNDg4MzI1fQ.sbkwcno9dD0jVnQPY5cKLq9yGqAcB-GjuhY-GNe-kUA
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:3000/usuarios
+        name: Listar Usuarios
+        meta:
+          id: req_d95b3b715c174d788e5260b988e5612d
+          created: 1782484863395
+          modified: 1782484993258
+          isPrivate: false
+          description: ""
+          sortKey: -1782483598246
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.4.0
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibm9tZSI6IlZpbmljaXVzIiwiZW1haWwiOiJ2aW5pQGdtYWlsLmNvbSIsImlhdCI6MTc4MjQ4NDcyNSwiZXhwIjoxNzgyNDg4MzI1fQ.sbkwcno9dD0jVnQPY5cKLq9yGqAcB-GjuhY-GNe-kUA
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_99d30891da4bdcebc63947a8fc17f076de878684
+    created: 1749034197192
+    modified: 1749034197192
+environments:
+  name: Base Environment
+  meta:
+    id: env_99d30891da4bdcebc63947a8fc17f076de878684
+    created: 1749034197067
+    modified: 1749034197067
+    isPrivate: false

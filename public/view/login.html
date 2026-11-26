@@ -1,0 +1,121 @@
+<!-- Esta página define a estrutura semântica da tela. -->
+<!-- Os scripts e estilos conectados completam seu comportamento. -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ISE - Entrar</title>
+
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/login.css">
+    <link rel="stylesheet" href="/css/acessibilidade.css">
+</head>
+
+<body>
+
+    <!-- Login Container -->
+    <main class="login-container">
+
+        <!-- Header -->
+        <header class="login-header">
+
+            <img src="/img/logo_ISE.png" data-logo-light="/img/logo_ISE.png" data-logo-dark="/img/logo_ISE_2.png" alt="Logo ISE" class="logo">
+
+            <h1>Entrar</h1>
+
+            <p>Plataforma Acadêmica ISE</p>
+
+        </header>
+
+        <!-- Form -->
+        <form class="login-form">
+
+            <!-- Email Field -->
+            <div class="form-group">
+
+                <label for="email">
+                    E-mail Institucional
+                </label>
+
+                <div class="input-container">
+
+                    <span class="material-symbols-outlined input-icon">
+                        mail
+                    </span>
+
+                    <input id="email" type="email" placeholder="Seu email" required>
+
+                </div>
+
+            </div>
+
+            <!-- Password Field -->
+            <div class="form-group">
+
+                <div class="password-header">
+
+                    <label for="password">
+                        Senha
+                    </label>
+
+                    <a href="/solicitarRedefinicaoSenha.html">
+                        Esqueceu a senha?
+                    </a>
+
+                </div>
+
+                <div class="input-container">
+
+                    <span class="material-symbols-outlined input-icon">
+                        lock
+                    </span>
+
+                    <input id="password" type="password" placeholder="••••••••" required>
+
+                </div>
+
+            </div>
+
+            <!-- Action Button -->
+            <button class="login-button" type="submit">
+                Entrar
+
+                <span class="material-symbols-outlined">
+                    arrow_forward
+                </span>
+            </button>
+
+        </form>
+
+        <!-- Footer -->
+        <footer class="login-footer">
+
+            <span>
+                Não possui uma conta?
+            </span>
+
+            <a href="cadastro.html">
+                Cadastre-se
+            </a>
+
+        </footer>
+
+    </main>
+<script src="/js/login.js"></script>
+<script src="/js/acessibilidade.js"></script>
+</body>
+
+</html>

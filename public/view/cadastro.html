@@ -1,0 +1,185 @@
+<!-- Esta página define a estrutura semântica da tela. -->
+<!-- Os scripts e estilos conectados completam seu comportamento. -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro - Plataforma Acadêmica ISE</title>
+
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+
+    <!-- Fonte Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS próprio -->
+    <link rel="stylesheet" href="/css/cadastro.css">
+    <link rel="stylesheet" href="/css/acessibilidade.css">
+</head>
+
+<body>
+
+
+    <!-- Elementos decorativos do fundo -->
+    <div class="background-decoration decoration-top"></div>
+    <div class="background-decoration decoration-bottom"></div>
+
+
+    <!-- Card de cadastro -->
+    <main class="registration-card">
+
+        <!-- Cabeçalho -->
+        <div class="card-header">
+
+            <!-- Logo -->
+            <img src="/img/logo_ISE.png" data-logo-light="/img/logo_ISE.png" data-logo-dark="/img/logo_ISE_2.png" alt="Logo ISE" class="logo">
+
+            <h1>Cadastrar-se</h1>
+
+            <p>Plataforma Acadêmica ISE</p>
+
+        </div>
+
+
+        <!-- Formulário -->
+        <div class="form-container">
+
+            <form action="#" method="POST" id="registrationForm">
+
+                <!-- Nome -->
+                <div class="form-group">
+
+                    <label for="fullName">
+                        Nome Completo
+                    </label>
+
+                    <div class="input-container">
+
+                        <span class="material-symbols-outlined input-icon">
+                            person
+                        </span>
+
+                        <input type="text" id="fullName" name="fullName" placeholder="Seu nome completo" required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- E-mail -->
+                <div class="form-group">
+
+                    <label for="email">
+                        E-mail Institucional
+                    </label>
+
+                    <div class="input-container">
+
+                        <span class="material-symbols-outlined input-icon">
+                            mail
+                        </span>
+
+                        <input type="email" id="email" name="email" placeholder="Seu email" required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Telefone -->
+                <div class="form-group">
+
+                    <label for="phone">
+                        Telefone
+                    </label>
+
+                    <div class="input-container">
+
+                        <span class="material-symbols-outlined input-icon">
+                            phone
+                        </span>
+
+                        <input type="tel" id="phone" name="phone" placeholder="(00) 00000-0000" maxlength="15" required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Senha -->
+                <div class="form-group">
+
+                    <label for="password">
+                        Senha
+                    </label>
+
+                    <div class="input-container password-container">
+
+                        <span class="material-symbols-outlined input-icon">
+                            lock
+                        </span>
+
+                        <input type="password" id="password" name="password" placeholder="••••••••" required>
+
+                        <button type="button" class="password-toggle" onclick="togglePassword()">
+
+                            <span class="material-symbols-outlined" id="togglePasswordIcon">
+                                visibility
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Botão -->
+                <div class="submit-container">
+
+                    <button type="submit" class="submit-button">
+
+                        <span>
+                            Criar Conta
+                        </span>
+
+                        <span class="material-symbols-outlined">
+                            arrow_forward
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- Rodapé -->
+        <div class="card-footer">
+
+            <p>
+                Já possui uma conta?
+
+                <a href="/login.html">
+                    Entre aqui
+                </a>
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="/js/cadastro.js"></script>
+<script src="/js/acessibilidade.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Recuperar senha — Plataforma ISE</title>
+    <link rel="stylesheet" href="/css/login.css">
+    <link rel="stylesheet" href="/css/acessibilidade.css">
+    <link rel="stylesheet" href="/css/recuperacaoSenha.css">
+</head>
+<body>
+    <main class="login-container">
+        <header class="login-header">
+            <img src="/img/logo_ISE.png" data-logo-light="/img/logo_ISE.png" data-logo-dark="/img/logo_ISE_2.png" alt="Logo ISE" class="logo">
+            <h1>Recuperar senha</h1>
+            <p>Informe o e-mail cadastrado para receber o link de redefinição.</p>
+        </header>
+        <form id="request-reset-form" class="login-form" novalidate>
+            <div class="form-group">
+                <label for="email">E-mail cadastrado</label>
+                <div class="input-container input-container-no-icon">
+                    <input id="email" type="email" autocomplete="email" placeholder="seuemail@exemplo.com" required>
+                </div>
+            </div>
+            <p id="reset-request-status" class="reset-status" role="status" aria-live="polite"></p>
+            <button id="request-reset-button" class="login-button" type="submit">
+                Enviar link
+            </button>
+        </form>
+        <footer class="login-footer">
+            <a href="/login.html">Voltar para o login</a>
+        </footer>
+    </main>
+    <script src="/js/recuperacaoSenha.js"></script>
+    <script src="/js/acessibilidade.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!-- Esta página define a estrutura semântica da tela. -->
+<!-- Os scripts e estilos conectados completam seu comportamento. -->
+
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Cronograma | ISE</title>
+    <link rel="stylesheet" href="/css/app.css">
+    <link rel="stylesheet" href="/css/cronograma.css">
+    <link rel="stylesheet" href="/css/acessibilidade.css">
+</head>
+
+<body>
+    <header class="app-bar"><a class="brand" href="/painel.html">
+            <img class="logo-ise" src="/img/logo_ISE.png" alt="logo ISE" data-logo-light="/img/logo_ISE.png" data-logo-dark="/img/logo_ISE_2.png">
+        </a>
+        <div class="app-bar-actions"><span class="user-chip"><span>Conectado como</span> <strong
+                    data-user-name>Usuário</strong></span><button class="btn btn-ghost"
+                data-action="logout">Sair</button></div>
+    </header>
+    <main class="page app-layout">
+        <aside class="sidebar" aria-label="Navegação principal">
+            <div class="sidebar-title">Menu da sala</div><button class="side-link" data-nav="painel"
+                data-current="painel" title="Visão geral"><span class="side-icon">⌂</span><span>Visão
+                    geral</span></button><button class="side-link" data-nav="comunicados" data-current="comunicados"
+                title="Comunicados"><span class="side-icon">▤</span><span>Comunicados</span></button><button
+                class="side-link" data-nav="enquetes" data-current="enquetes" title="Enquetes"><span
+                    class="side-icon">?</span><span>Enquetes</span></button><button class="side-link"
+                data-nav="feedbacks" data-current="feedbacks" title="Feedbacks"><span
+                    class="side-icon">✎</span><span>Feedbacks</span></button><button class="side-link"
+                data-nav="ranking" data-current="ranking" title="Ranking"><span
+                    class="side-icon">★</span><span>Ranking</span></button><button class="side-link"
+                data-nav="cronograma" data-current="cronograma" title="Cronograma"><span
+                    class="side-icon">▦</span><span>Cronograma</span></button><button
+                class="side-link representative-only hidden management-nav" data-nav="gerenciamento"
+                data-current="gerenciamento" data-representative title="Gerenciamento"><span
+                    class="side-icon">⚙</span><span>Gerenciamento</span></button>
+        </aside>
+        <div class="page-content">
+            <section class="page-heading">
+                <div>
+                    <div class="eyebrow">Organização</div>
+                    <h1>Cronograma</h1>
+                    <p class="lead">Consulte as matérias e professores de cada aula.</p>
+                </div><button class="btn btn-secondary" id="refresh">Atualizar</button>
+            </section>
+            <section class="card card-pad schedule-scroll">
+                <table class="schedule">
+                    <thead>
+                        <tr>
+                            <th>Dia</th>
+                            <th>1ª</th>
+                            <th>2ª</th>
+                            <th>3ª</th>
+                            <th>4ª</th>
+                            <th>5ª</th>
+                            <th>6ª</th>
+                        </tr>
+                    </thead>
+                    <tbody id="list"></tbody>
+                </table>
+            </section>
+            <section class="card card-pad calendar-card">
+                <div class="section-title"><div><h2>Calendário de comunicados</h2><p class="muted">Os dias com comunicados aparecem destacados.</p></div></div>
+                <div id="calendar" class="calendar-grid"></div>
+            </section>
+        </div>
+    </main>
+    <script src="/js/app.js"></script>
+    <script src="/js/shell.js"></script>
+    <script src="/js/cronograma.js"></script>
+    <script src="/js/acessibilidade.js"></script>
+</body>
+
+</html>

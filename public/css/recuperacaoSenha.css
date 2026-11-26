@@ -1,0 +1,47 @@
+.reset-status {
+    min-height: 1.5em;
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.input-container-no-icon input {
+    padding-left: 16px;
+}
+.reset-status:not(:empty) {
+    padding: 10px 12px;
+    border-left: 3px solid #0051d5;
+    border-radius: 4px;
+    background: #eff6ff;
+}
+.login-button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+.login-footer a {
+    color: #0051d5;
+    font-weight: 600;
+    text-decoration: none;
+}
+.login-footer a:hover,
+.login-footer a:focus-visible {
+    text-decoration: underline;
+}
+@media (max-width: 480px) {
+    .login-container {
+        padding: 28px 22px;
+        gap: 24px;
+    }
+    .login-header h1 {
+        font-size: 27px;
+    }
+}
+html[data-high-contrast="true"] .reset-status {
+    color: #000;
+}
+html[data-theme="dark"] .reset-status {
+    color: #f1f5f9;
+}
+html[data-theme="dark"] .reset-status:not(:empty) {
+    border-left-color: #8ab4ff;
+    background: #172338;
+}

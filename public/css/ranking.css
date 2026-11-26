@@ -1,0 +1,53 @@
+/* Este arquivo contém os estilos visuais deste módulo. */
+/* As regras definem layout, cores, tamanhos e comportamento responsivo. */
+
+@import url('/css/app.css');
+
+.ranking-page{display:block}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:16px;margin-bottom:28px;padding:20px 0 0}
+.podium-card{display:flex;min-height:190px;align-items:center;justify-content:flex-end;gap:9px;padding:18px 12px 16px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);text-align:center;box-shadow:var(--shadow-soft);flex-direction:column}
+.podium-rank-1{min-height:230px;border-color:#d3a329;background:linear-gradient(160deg,#fffbea 0%,#f9e39a 48%,#d7a928 100%);color:#4c3500}
+.podium-rank-2{min-height:205px;border-color:#9aa8b8;background:linear-gradient(160deg,#ffffff 0%,#e2e8f0 50%,#a8b4c2 100%);color:#334155}
+.podium-rank-3{min-height:190px;border-color:#bd8055;background:linear-gradient(160deg,#fff8f2 0%,#efc09a 50%,#b8754c 100%);color:#542b18}
+.podium-position{font-size:22px;font-weight:900;color:var(--blue)}
+.podium-rank-1 .podium-position{color:#825d00}
+.podium-rank-2 .podium-position{color:#475569}
+.podium-rank-3 .podium-position{color:#8b4b2e}
+.ranking-avatar{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:50%;object-fit:cover;border:3px solid var(--line);background:var(--blue-soft);color:var(--blue);font-size:18px;font-weight:900}
+.podium-rank-1 .ranking-avatar{width:72px;height:72px;flex-basis:72px;border-color:#d3a329}
+.podium-rank-2 .ranking-avatar{border-color:#9aa8b8}
+.podium-rank-3 .ranking-avatar{border-color:#bd8055}
+.ranking-student{display:grid;gap:2px;min-width:0;max-width:100%;text-align:center}
+.ranking-student strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ranking-student small{color:var(--blue);font-size:11px;font-weight:800}
+.podium-points{font-size:12px;opacity:.82}
+.ranking-list{display:grid;gap:9px}
+.ranking-row{display:grid;grid-template-columns:42px 42px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink)}
+.ranking-row .ranking-avatar{width:40px;height:40px;flex-basis:40px;border-width:2px;font-size:14px}
+.ranking-row .ranking-student{text-align:left}
+.ranking-position{font-weight:900;color:var(--muted);text-align:center}
+.ranking-row.is-me,.podium-card.is-me{border-color:var(--blue);box-shadow:0 0 0 3px rgb(138 180 255 / 18%)}
+
+/* No escuro, a hierarquia usa uma escala azul: 1º mais luminoso, posições menores mais discretas. */
+html[data-theme="dark"] .podium-rank-1{background:linear-gradient(160deg,#8fc5ff 0%,#3b82f6 48%,#1d4ed8 100%);border-color:#9dccff;color:#071a3a;box-shadow:0 12px 28px rgb(37 99 235 / 30%)}
+html[data-theme="dark"] .podium-rank-2{background:linear-gradient(160deg,#b8d8f7 0%,#5b8fbe 48%,#315b86 100%);border-color:#8bb8df;color:#0b2038}
+html[data-theme="dark"] .podium-rank-3{background:linear-gradient(160deg,#6f91b1 0%,#3c5874 52%,#26384d 100%);border-color:#607d9d;color:#e5eef8}
+html[data-theme="dark"] .podium-rank-1 .podium-position{color:#06285e}
+html[data-theme="dark"] .podium-rank-2 .podium-position{color:#102f51}
+html[data-theme="dark"] .podium-rank-3 .podium-position{color:#d3e3f3}
+html[data-theme="dark"] .podium-rank-1 .ranking-avatar{border-color:#d7ebff;background:#d7ebff;color:#174ea6}
+html[data-theme="dark"] .podium-rank-2 .ranking-avatar{border-color:#b7d5ef;background:#dbeafe;color:#25527d}
+html[data-theme="dark"] .podium-rank-3 .ranking-avatar{border-color:#7694b2;background:#334d68;color:#e5eef8}
+html[data-theme="dark"] .podium-card{box-shadow:var(--shadow-soft)}
+html[data-theme="dark"] .ranking-row{background:var(--surface);color:var(--ink)}
+
+@media(max-width:650px){
+    .podium{gap:8px}
+    .podium-card{min-height:165px;padding:12px 6px}
+    .podium-rank-1{min-height:190px}
+    .podium-card .ranking-avatar{width:48px;height:48px;flex-basis:48px}
+    .podium-rank-1 .ranking-avatar{width:58px;height:58px;flex-basis:58px}
+    .podium-card .ranking-student strong{font-size:12px}
+    .ranking-row{grid-template-columns:32px 38px minmax(0,1fr) auto;gap:8px;padding:10px}
+    .ranking-row .ranking-avatar{width:36px;height:36px;flex-basis:36px}
+}

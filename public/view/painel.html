@@ -1,0 +1,90 @@
+<!-- Esta página define a estrutura semântica da tela. -->
+<!-- Os scripts e estilos conectados completam seu comportamento. -->
+
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Visão geral | ISE</title>
+    <link rel="stylesheet" href="/css/app.css">
+    <link rel="stylesheet" href="/css/painel.css">
+    <link rel="stylesheet" href="/css/acessibilidade.css">
+
+</head>
+
+<body>
+    <header class="app-bar">
+        <a class="brand" href="/painel.html">
+            <img class="logo-ise" src="/img/logo_ISE.png" alt="logo ISE" data-logo-light="/img/logo_ISE.png" data-logo-dark="/img/logo_ISE_2.png">
+        </a>
+
+
+        <div class="app-bar-actions">
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Ativar modo escuro"
+                aria-pressed="false" title="Alternar modo claro e escuro">
+                <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+                <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+                <span class="theme-toggle-label">Modo escuro</span>
+            </button>
+
+            <span class="user-chip">
+                <span>Conectado como</span>
+                <strong data-user-name>Usuário</strong>
+            </span>
+
+            <button class="btn btn-ghost" data-action="logout">Sair</button>
+        </div>
+
+    </header>
+    <main class="page app-layout">
+        <aside class="sidebar" aria-label="Navegação principal">
+            <div class="sidebar-title">Menu da sala</div><button class="side-link" data-nav="painel"
+                data-current="painel" title="Visão geral"><span class="side-icon">⌂</span><span>Visão
+                    geral</span></button><button class="side-link" data-nav="comunicados" data-current="comunicados"
+                title="Comunicados"><span class="side-icon">▤</span><span>Comunicados</span></button><button
+                class="side-link" data-nav="enquetes" data-current="enquetes" title="Enquetes"><span
+                    class="side-icon">?</span><span>Enquetes</span></button><button class="side-link"
+                data-nav="feedbacks" data-current="feedbacks" title="Feedbacks"><span
+                    class="side-icon">✎</span><span>Feedbacks</span></button><button class="side-link"
+                data-nav="ranking" data-current="ranking" title="Ranking"><span
+                    class="side-icon">★</span><span>Ranking</span></button><button class="side-link"
+                data-nav="cronograma" data-current="cronograma" title="Cronograma"><span
+                    class="side-icon">▦</span><span>Cronograma</span></button><button
+                class="side-link representative-only hidden management-nav" data-nav="gerenciamento"
+                data-current="gerenciamento" data-representative title="Gerenciamento"><span
+                    class="side-icon">⚙</span><span>Gerenciamento</span></button>
+        </aside>
+        <div class="page-content">
+            <section class="page-heading">
+                <div>
+                    <div class="eyebrow">Área da sala</div>
+                    <h1>Bem-vindo ao ISE <br>
+                        <span>Sala atual:</span>
+                        <div class="class-chip"> <strong data-class-name></strong> </div>
+                    </h1>
+                    <p class="lead">Aqui você acompanha a rotina da sua sala em um só lugar. Use o menu lateral para
+                        consultar comunicados, responder enquetes, enviar feedbacks e consultar o cronograma.</p>
+                </div>
+            </section>
+            <section class="feature-grid"><a class="card feature"
+                    href="/comunicados.html"><strong>Comunicados</strong><span>Veja e marque avisos como
+                        vistos.</span></a><a class="card feature"
+                    href="/enquetes.html"><strong>Enquetes</strong><span>Vote e acompanhe resultados.</span></a><a
+                    class="card feature" href="/feedbacks.html"><strong>Feedbacks</strong><span>Envie e acompanhe
+                        mensagens.</span></a><a class="card feature" href="/ranking.html"><strong>Ranking e
+                        pontuação</strong><span>Veja o pódio e sua pontuação.</span></a><a class="card feature"
+                    href="/cronograma.html"><strong>Cronograma</strong><span>Consulte aulas e professores.</span></a><a
+                    class="card feature representative-only hidden management-feature" data-representative
+                    href="/gerenciamento.html"><strong>Gerenciamento da sala</strong><span>Administre conteúdos e
+                        horários.</span></a></section>
+        </div>
+    </main>
+    <script src="/js/app.js"></script>
+    <script src="/js/shell.js"></script>
+    <script src="/js/painel.js"></script>
+    <script src="/js/acessibilidade.js"></script>
+</body>
+
+</html>
